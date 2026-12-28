@@ -1,0 +1,28 @@
+# Builds the app from source and publishes a release when a version tag (v1.2.3) is pushed.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        shell: cmd
+        run: .\build.cmd /nopause
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Compress-Archive out\RDP_Manager out\RDP_Manager_portable.zip
+          gh release create $env:GITHUB_REF_NAME out\RDP_Manager_Setup.exe out\RDP_Manager_portable.zip --title "RDP Manager $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file docs\release-notes.md
