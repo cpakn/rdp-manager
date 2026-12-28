@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>RDP_Manager_Setup</AssemblyName>
+    <RootNamespace>RdpManagerSetup</RootNamespace>
+    <Product>RDP Manager</Product>
+    <AssemblyTitle>RDP Manager Setup</AssemblyTitle>
+    <Version>1.8.0</Version>
+    <ApplicationIcon>..\RdpManager\app.ico</ApplicationIcon>
+    <!-- Don't embed the local build path (contains the Windows user name) in the distributed exe. -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <!-- Per-user install: no admin rights / UAC prompt needed (default asInvoker manifest). -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Payload: the published app (build RdpManager with `dotnet publish ... -o dist` first). -->
+    <EmbeddedResource Include="..\RdpManager\dist\RdpManager.exe" LogicalName="payload/RdpManager.exe" />
+    <EmbeddedResource Include="..\RdpManager\dist\backdrop.frames" LogicalName="payload/backdrop.frames" />
+    <EmbeddedResource Include="..\RdpManager\dist\backdrop.png" LogicalName="payload/backdrop.png" />
+    <!-- Installer artwork -->
+    <EmbeddedResource Include="..\RdpManager\assets\banner.png" LogicalName="ui/banner.png" />
+    <EmbeddedResource Include="..\RdpManager\app.ico" LogicalName="ui/app.ico" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+out/
+*.user
+.vs/
+*.log
+*.rdpm
+config.json
+__pycache__/

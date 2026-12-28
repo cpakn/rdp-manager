@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>RdpManager</AssemblyName>
+    <RootNamespace>RdpManager</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>RDP Manager</Product>
+    <AssemblyTitle>RDP Manager</AssemblyTitle>
+    <Version>1.8.0</Version>
+    <!-- A small desktop app: faster start, no extra GC thread. -->
+    <TieredPGO>false</TieredPGO>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <!-- Don't embed the local build path (contains the Windows user name) in the distributed exe. -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <!-- RDP ActiveX (mstscax.dll) is hosted via a hand-written AxHost + dynamic,
+         so no COM interop assemblies are required. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Static lycoris/centipede backdrop (a still from the centipede.py scene), drawn with GDI.
+         No WebView2: a windowed browser control crashed when coexisting with the RDP ActiveX. -->
+    <Content Include="backdrop.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="backdrop.frames" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Window/taskbar icon (the exe icon itself comes from ApplicationIcon). -->
+    <EmbeddedResource Include="app.ico" LogicalName="RdpManager.app.ico" />
+    <None Remove="assets\**;tools\**" />
+  </ItemGroup>
+
+</Project>
